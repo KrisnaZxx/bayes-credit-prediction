@@ -55,8 +55,6 @@ Kelas dengan posterior probability tertinggi menjadi keputusan akhir.
 ├── app.py                  # Backend Flask + logika Naive Bayes
 ├── requirements.txt        # Python dependencies
 ├── README.md               # Dokumentasi ini
-├── deploy/
-│   └── setup.sh            # Script deployment ke VPS
 ├── templates/
 │   └── index.html          # Halaman utama
 └── static/
@@ -139,7 +137,7 @@ Aplikasi sudah ter-deploy di:
    python3 -m venv venv
    ./venv/bin/pip install -r requirements.txt
    ```
-3. Buat systemd service di `/etc/systemd/system/bayes-app.service` (lihat `deploy/setup.sh`)
+3. Buat systemd service di `/etc/systemd/system/bayes-app.service`
 4. Konfigurasi nginx reverse proxy
 5. Pasang SSL: `sudo certbot --nginx -d bayes.krisnazx.dev`
 
