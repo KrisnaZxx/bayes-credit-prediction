@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naive Bayes - Prediksi Persetujuan Kredit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="hamburger" id="hamburger-btn" aria-label="Buka menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#prediksi">Prediksi</a></li>
+                <li><a href="#perhitungan">Perhitungan</a></li>
+                <li><a href="#dataset">Dataset</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+            </ul>
+        </div>
+        <div class="nav-overlay" id="nav-overlay"></div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">Statistika Project</span>
+            <h1 class="hero-title">
+                Prediksi Persetujuan Kredit dengan
+                <span class="hero-title-highlight">Naive Bayes</span>
+            </h1>
+            <p class="hero-subtitle">
+                Analisis kelayakan kredit nasabah berdasarkan penghasilan, pekerjaan,
+                dan riwayat kredit dengan algoritma probabilistik yang sederhana.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-num">20</div>
+                    <div class="hero-stat-label">Data Training</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">3</div>
+                    <div class="hero-stat-label">Atribut Fitur</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-num">2</div>
+                    <div class="hero-stat-label">Kelas Output</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ===== FORM INPUT DATA UJI ===== -->
+        <section id="prediksi" class="section card-section fade-in">
+            <span class="section-eyebrow">Input</span>
+            <h2 class="section-title">Form Data Uji</h2>
+            <p class="section-desc">Masukkan data calon nasabah untuk diprediksi oleh model Naive Bayes.</p>
+
+            <form id="form-prediksi" class="form-prediksi">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="penghasilan">Penghasilan</label>
+                        <select id="penghasilan" name="penghasilan" required>
+                            <option value="">Pilih penghasilan</option>
+                            <option value="Tinggi">Tinggi</option>
+                            <option value="Sedang" selected>Sedang</option>
+                            <option value="Rendah">Rendah</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pekerjaan">Pekerjaan</label>
+                        <select id="pekerjaan" name="pekerjaan" required>
+                            <option value="">Pilih pekerjaan</option>
+                            <option value="Tetap" selected>Tetap</option>
+                            <option value="Kontrak">Kontrak</option>
+                            <option value="Wiraswasta">Wiraswasta</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="riwayat">Riwayat Kredit</label>
+                        <select id="riwayat" name="riwayat" required>
+                            <option value="">Pilih riwayat</option>
+                            <option value="Baik" selected>Baik</option>
+                            <option value="Buruk">Buruk</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Hitung Prediksi
+                </button>
+            </form>
+        </section>
+
+        <!-- ===== HASIL PERHITUNGAN ===== -->
+        <section id="hasil-section" class="section card-section fade-in" style="display:none;">
+            <a id="perhitungan"></a>
+            <span class="section-eyebrow">Output</span>
+            <h2 class="section-title">Hasil Perhitungan Naive Bayes</h2>
+
+            <!-- Card Keputusan Final -->
+            <div id="card-keputusan" class="card-keputusan"></div>
+
+            <!-- Progress Bar Probabilitas -->
+            <div class="probability-section">
+                <h3 class="sub-title">Probabilitas Kelas (Setelah Normalisasi)</h3>
+                <div id="progress-container"></div>
+            </div>
+
+            <!-- Detail Perhitungan -->
+            <div class="calculation-detail">
+                <h3 class="sub-title">Langkah Perhitungan Detail</h3>
+                <div id="detail-perhitungan"></div>
+            </div>
+        </section>
+
+        <!-- ===== DATASET TRAINING ===== -->
+        <section id="dataset" class="section card-section fade-in">
+            <span class="section-eyebrow">Data Training</span>
+            <h2 class="section-title">Dataset Persetujuan Kredit</h2>
+            <p class="section-desc">20 sampel data nasabah yang digunakan untuk melatih model klasifikasi.</p>
+            <div class="table-container">
+                <table class="dataset-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Penghasilan</th>
+                            <th>Pekerjaan</th>
+                            <th>Riwayat Kredit</th>
+                            <th>Status Kredit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d in dataset %}
+                        <tr>
+                            <td data-label="No">{{ d.no }}</td>
+                            <td data-label="Penghasilan">{{ d.penghasilan }}</td>
+                            <td data-label="Pekerjaan">{{ d.pekerjaan }}</td>
+                            <td data-label="Riwayat">{{ d.riwayat }}</td>
+                            <td data-label="Status">
+                                <span class="status-badge {{ 'approved' if d.kredit == 'Disetujui' else 'rejected' }}">
+                                    {{ d.kredit }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== TENTANG NAIVE BAYES ===== -->
+        <section id="tentang" class="section card-section fade-in">
+            <span class="section-eyebrow">Konsep Dasar</span>
+            <h2 class="section-title">Tentang Naive Bayes</h2>
+            <p class="section-desc">
+                Naive Bayes adalah algoritma klasifikasi berbasis Teorema Bayes dengan asumsi
+                independensi antar fitur. Tiga komponen utama dalam perhitungannya:
+            </p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-num">01</div>
+                    <h3>Prior Probability</h3>
+                    <p>Probabilitas awal munculnya suatu kelas dari total data training.</p>
+                    <code>P(Kelas) = n(Kelas) / n(Total)</code>
+                </div>
+                <div class="info-card">
+                    <div class="info-num">02</div>
+                    <h3>Likelihood</h3>
+                    <p>Probabilitas suatu fitur muncul dengan syarat kelasnya diketahui.</p>
+                    <code>P(X | Kelas) = n(X &cap; Kelas) / n(Kelas)</code>
+                </div>
+                <div class="info-card">
+                    <div class="info-num">03</div>
+                    <h3>Posterior Probability</h3>
+                    <p>Hasil akhir kombinasi prior dan likelihood untuk pengambilan keputusan.</p>
+                    <code>P(Kelas | X) = P(Kelas) &times; &prod; P(Xi | Kelas)</code>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p><strong>Naive Bayes Classifier</strong></p>
+            <p class="footer-sub">Dibuat dengan Python Flask untuk Tugas Statistika &middot; 2026</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=5"></script>
+</body>
+</html>
